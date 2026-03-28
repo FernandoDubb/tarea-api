@@ -1,0 +1,9 @@
+<div *ngIf="loading">Cargando detalles...</div>
+
+<div *ngIf="!loading && movie">
+  <h2>{{ movie.title }}</h2>
+  <img *ngIf="movie.poster_path" [src]="'https://image.tmdb.org/t/p/w300' + movie.poster_path" alt="{{ movie.title }}">
+  <p>Fecha de estreno: {{ movie.release_date }}</p>
+  <p>Rating: {{ movie.vote_average }}</p>
+  <p>{{ movie.overview }}</p>
+</div>

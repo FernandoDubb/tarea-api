@@ -1,0 +1,16 @@
+<h2>Películas Populares</h2>
+
+<div *ngIf="loading">Cargando películas...</div>
+
+<div *ngIf="!loading && movies.length > 0" class="movies-container">
+  <div *ngFor="let movie of movies" (click)="goDetail(movie.id)" class="movie-card">
+    <h3>{{ movie.title }}</h3>
+    <img *ngIf="movie.poster_path" [src]="'https://image.tmdb.org/t/p/w200' + movie.poster_path" alt="{{ movie.title }}">
+    <p>Fecha: {{ movie.release_date }}</p>
+    <p>Rating: {{ movie.vote_average }}</p>
+  </div>
+</div>
+
+<div *ngIf="!loading && movies.length === 0">
+  No hay películas para mostrar.
+</div>
